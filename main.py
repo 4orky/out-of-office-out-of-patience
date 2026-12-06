@@ -212,6 +212,12 @@ def main():
     # check that what landed on disk is byte-identical to it.
     line = REVISED
     assert draft != line, "revision changed nothing"
+    assert all(line != cand["text"] for cand in CANDIDATES), (
+        "revision must not copy another candidate"
+    )
+    assert total(REVISED_SCORES) == 47, (
+        "revised line must re-score 47/50 (10/9/9/9/10)"
+    )
     assert total(REVISED_SCORES) > total(
         [c for c in CANDIDATES if c["text"] == draft][0]["scores"]
     ), "revision must improve the score"
